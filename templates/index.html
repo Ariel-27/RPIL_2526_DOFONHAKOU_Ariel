@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MentorLink — Trouver un mentor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__mark">MentorLink</div>
+  <div class="topbar__sub">IFRI · Recherche de mentor sans compte</div>
+</header>
+
+<main class="page">
+
+  <section class="intro">
+    <h1>Trouve le bon mentor,<br>au bon moment.</h1>
+    <p>Indique ce que tu veux apprendre et quand tu es libre — l'algorithme fait le rapprochement.</p>
+  </section>
+
+  <section class="panel">
+    <form id="form-recherche" class="form-recherche" autocomplete="off">
+
+      <div class="field">
+        <label for="matieres">Matières ou compétences recherchées</label>
+        <input type="text" id="matieres" name="matieres" placeholder="ex: Python, Django, Bases de données" required>
+        <span class="hint">Séparées par une virgule</span>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="jour">Jour souhaité</label>
+          <select id="jour" name="jour" required>
+            <option value="" disabled selected>Choisir un jour</option>
+            <option>Lundi</option>
+            <option>Mardi</option>
+            <option>Mercredi</option>
+            <option>Jeudi</option>
+            <option>Vendredi</option>
+            <option>Samedi</option>
+            <option>Dimanche</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="heure">Heure souhaitée</label>
+          <input type="time" id="heure" name="heure" required>
+          <span class="hint">Tolérance de ± 1 heure</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="filiere">Filière <span class="optional">(optionnel)</span></label>
+        <select id="filiere" name="filiere">
+          <option value="">Toutes filières</option>
+          {% for f in filieres %}
+          <option value="{{ f }}">{{ f }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button type="submit" class="btn-rechercher">Rechercher</button>
+    </form>
+  </section>
+
+  <section id="resultats" class="resultats" aria-live="polite"></section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
